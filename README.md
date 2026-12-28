@@ -1,13 +1,15 @@
-# AAROHAN — V1 Arcade Edition (`AAROHAN-Arcade-V1`)
+# AAROHAN landing page
 
-An isolated **V1 Arcade Edition** landing page for **AAROHAN** by **MultipliersKraft**, framing AAROHAN as an experiential talent simulation gaming suite and storefront rather than a single game.
+Landing page for **AAROHAN** by **MultipliersKraft**: strategy games that let professionals practise leadership, communication, decision making and handling pressure.
 
-## Core Positioning & Storefront Structure
+## Concept: one night in the grove
 
-- **Category A · Guided Interactive Simulated Game:** *The Tree of Life* (facilitator-led briefing, live hints, and structured debriefing, validated with 2,500+ professionals).
-- **Category B · Self-Paced Simulated Games (3 Choices):** *The Aurevia Launch*, *The Summit Window*, and *Orbital Horizon*.
-- **Arcade USPs:** Leaderboard, Smart Hints, Guided Interactions by a Professional, Individual Reports, Structured Briefing, Guided Debriefing, and Reflective Journaling.
-- **Responsive Design:** Built mobile-first with Tailwind CSS v4 breakpoints (`sm`, `md`, `lg`, `xl`), collapsible mobile navigation drawer, and adaptive grid layouts.
+The page opens with a story told by scrolling through a living 3D mushroom grove, taken from the Tree of Life game. The visitor is the Elder. Morel, Inkcap, Puffball, Chanterelle and Bracket are the council, each modelled on the real mushroom.
+
+- **Scrolling is the camera.** Twelve scenes run from night, through a storm, up the Heartwood tree and above the clouds to dawn.
+- **Two choices change the story.** Trust travels through the roots, changes their colour and how each character stands, and sets the ending. Saying nothing is also an answer. The result can be added to the demo request.
+- **The same cast guides the rest of the page:** four worlds that open as you scroll, skill scores drawn as mushrooms on a 0 to 100 scale, and one thread through the learning cycle.
+- With reduced motion switched on, scenes change without animation. Without WebGL, a still picture of the grove takes its place and the whole story stays readable.
 
 ## Technology Stack & Specifications
 
@@ -17,40 +19,26 @@ An isolated **V1 Arcade Edition** landing page for **AAROHAN** by **MultipliersK
 | **Language** | TypeScript | `^7.0.2` (`tsc --noEmit` strict typechecking) |
 | **Build Tool** | Vite + `@vitejs/plugin-react` | `^8.3.0` (`vite.config.ts` with static asset copy plugin) |
 | **Styling** | Tailwind CSS v4 + `@tailwindcss/vite` | `^4.3.3` with custom theme tokens in `src/index.css` |
+| **3D** | three.js | `^0.180.0`, loaded separately after the page (`src/story/world.ts`) |
 | **Icons** | Lucide React | `^0.546.0` |
-| **Typography** | Google Fonts | `Playfair Display`, `Plus Jakarta Sans`, `Noto Serif Devanagari` |
+| **Typography** | Google Fonts | `Unbounded`, `Onest`, `Baloo 2` (Devanagari) |
 | **Runtime / Tooling** | Node.js / `tsx` / `esbuild` | `@types/node ^22.14.0`, `esbuild ^0.28.0` |
 
 ## Directory Structure
 
 ```text
-AAROHAN-Arcade-V1/
-├── index.html                  # Document head, SEO/OG tags, and font imports
-├── package.json                # Scripts (dev, build, preview, lint) & dependencies
-├── tsconfig.json               # TypeScript configuration (ES2022, react-jsx)
-├── vite.config.ts              # Vite + Tailwind v4 + unbundled asset copy plugin
-└── src/
-    ├── App.tsx                 # Streamlined V1 Arcade Edition section flow
-    ├── index.css               # Tailwind v4 theme variables & animations
-    ├── main.tsx                # React 19 root mount
-    ├── data/
-    │   └── aarohanData.ts      # Structured copy, world catalog, simulator choices, FAQs
-    ├── assets/images/          # World previews & comparison photography
-    └── components/
-        ├── Navbar.tsx          # Sticky header + mobile drawer + chapter rail
-        ├── HeroSection.tsx     # Preloader, animated AAROHAN masthead, & CTAs
-        ├── KnowingDoingGap.tsx # Scroll-linked Knowing vs. Doing bridge
-        ├── EnterpriseOutcomes.tsx # Quantified impact & cohort benchmark radar
-        ├── ManifestoSection.tsx   # Token-by-token scroll-lit talent manifesto
-        ├── TrustSimulator.tsx  # Interactive 3D Canvas Trust Grove simulator + CTAs
-        ├── DebriefFlow.tsx     # 4-step debrief loop + 7-feature Arcade USP toolkit
-        ├── LeadersMirror.tsx   # Self-assessment mirror & illustrative Run Report
-        ├── WorldsShowcase.tsx  # Bifurcated Storefront (Category A Guided / Category B Self-Paced)
-        ├── ExecutiveImpact.tsx # 4-card CXO value breakdown (01–04)
-        ├── CompareSlider.tsx   # Interactive workshop vs. AAROHAN comparison slider
-        ├── UseCasesAccordion.tsx # Talent pipeline fit accordion
-        ├── FaqSection.tsx      # B2B buyer FAQ accordion
-        └── SummitBooking.tsx   # Demo & pilot request form
+src/
+├── App.tsx              # Section order; holds the visitor's two choices
+├── index.css            # Colours, type and component styles
+├── data/
+│   ├── aarohanData.ts   # Copy, games, benchmarks, FAQs
+│   ├── storyData.ts     # The two decisions, their outcomes and trust scores
+│   └── images.ts        # Paths to the compressed images
+├── story/
+│   ├── Story.tsx        # The twelve scenes and their words
+│   ├── world.ts         # The grove: camera path, weather, tree, forest, sky
+│   └── fungi.ts         # The characters and their materials
+└── sections/            # Header, Worlds, Growth, Cycle, Moments, Questions, Booking
 ```
 
 ## Local Development & Build
