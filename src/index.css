@@ -10,6 +10,14 @@
   --color-dawn: #ffc9ad;
   --color-gold: #ffc043;
   --color-orange: #ff6f2c;
+
+  /* The client's palette for the landing and game pages */
+  --color-void: #0b0c10;
+  --color-dusk: #1a0b2e;
+  --color-teal: #00f0ff;
+  --color-amber: #ffb347;
+  --color-coral: #ff6b6b;
+  --color-lavender: #b388ff;
 }
 
 @layer base {
@@ -106,65 +114,6 @@
   }
   .dawn-fade { position: absolute; inset: auto 0 0; height: 38%; opacity: 0; background: linear-gradient(to top, var(--color-dawn), transparent); }
 
-  /* ---- Four worlds ---- */
-  .worlds-intro { max-width: min(34rem, 45%); }
-  .portal { position: absolute; inset: 0; clip-path: circle(var(--open, 0) at var(--x) var(--y)); }
-  .portal img { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--zoom, 1.5)); transform-origin: var(--x) var(--y); }
-  .portal-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgb(14 6 32 / 0.94), rgb(14 6 32 / 0.55) 42%, transparent 78%); }
-
-  .chip { min-height: 2.75rem; padding: 0.4rem 1.15rem; border-radius: 1.4rem; background: rgb(255 255 255 / 0.14); font-size: 0.9375rem; font-weight: 600; transition: background-color 160ms; }
-  .chip:hover { background: rgb(255 255 255 / 0.26); }
-  .chip[aria-pressed="true"] { background: white; color: var(--color-ink); }
-
-  /* ---- Scores as mushrooms ---- */
-  .patch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 0.5rem; }
-  .skill-plot {
-    position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 4%; height: 15rem; padding-top: 0;
-    background-image: linear-gradient(rgb(255 255 255 / 0.16) 1px, transparent 1px); background-size: 100% 25%;
-    border-bottom: 3px solid #ffb27a;
-  }
-  .shroom { position: relative; display: flex; flex-direction: column; align-items: center; width: 40%; max-width: 6.2rem; transition: height 1.1s cubic-bezier(0.34, 1.35, 0.5, 1); }
-  .shroom-before { max-width: 4.6rem; }
-  .shroom-cap { display: block; width: 100%; flex: none; position: relative; z-index: 1; }
-  .shroom-stem { flex: 1; width: 36%; margin-top: -9%; border-radius: 0 0 40% 40% / 0 0 0.6rem 0.6rem; }
-  .shroom-before .shroom-cap path { fill: #a58fd6; }
-  .shroom-before .shroom-stem { background: #c9bbe8; }
-  .shroom-after .shroom-cap path { fill: var(--color-orange); }
-  .shroom-after .shroom-stem { background: #ffe3b8; }
-  .shroom-value { position: absolute; bottom: calc(100% + 0.2rem); font-weight: 700; font-variant-numeric: tabular-nums; }
-  .shroom-after .shroom-value { font-size: 1.25rem; }
-  .skill-name { padding: 0.7rem 0.2rem 2.4rem; text-align: center; font-weight: 600; line-height: 1.25; font-size: 0.875rem; }
-  .skill-name span { display: block; font-weight: 400; opacity: 0.85; }
-
-  .bubble { display: block; width: max-content; max-width: 14rem; padding: 0.7rem 1.1rem; border-radius: 1.4rem 1.4rem 1.4rem 0.3rem; background: white; font-weight: 700; line-height: 1.25; }
-  .bubble-side { position: absolute; left: 62%; top: 0; z-index: 1; }
-
-  /* ---- The thread ---- */
-  .cycle { position: relative; margin-top: 3rem; }
-  .cycle-thread { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .cycle-thread path { fill: none; vector-effect: non-scaling-stroke; }
-  .thread { stroke: rgb(33 11 53 / 0.14); stroke-width: 5; }
-  .thread-lit { stroke: var(--color-orange); stroke-width: 7; }
-  .cycle li { position: relative; display: grid; gap: 1rem; padding-block: 2rem; }
-  .cycle-host { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; justify-self: center; }
-  .cycle-host img { height: 17rem; width: auto; transition: transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1); transform-origin: 50% 100%; }
-  .cycle li:hover .cycle-host img { transform: scale(1.05, 1.03) rotate(-2deg); }
-  .cycle-copy { align-self: center; padding: 1.5rem; border-radius: 2rem; background: #ffe2d2; }
-
-  /* ---- Moments ---- */
-  .doors { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 2.5rem; }
-  .door { position: relative; overflow: hidden; border-radius: 3rem 3rem 1.4rem 1.4rem; background: var(--color-ink); color: white; height: 5.5rem; transition: height 600ms cubic-bezier(0.16, 1, 0.3, 1), flex-grow 600ms cubic-bezier(0.16, 1, 0.3, 1); }
-  .door-open { height: 30rem; }
-  .door > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
-  .door::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(33 11 53 / 0.96), rgb(33 11 53 / 0.45) 60%, rgb(33 11 53 / 0.15)); }
-  .door h3 { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; transition: bottom 600ms cubic-bezier(0.16, 1, 0.3, 1); }
-  .door h3 button { width: 100%; padding: 1.6rem; text-align: left; font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
-  .door h3 button::before { content: ""; position: absolute; inset: -40rem 0 0; }
-  .door-open h3 { bottom: 11.5rem; }
-  .door-open h3 button::before { display: none; }
-  .door-copy { position: absolute; z-index: 2; left: 0; bottom: 0; width: 100%; max-width: 34rem; height: 12.5rem; padding: 0 1.6rem 1.6rem; font-size: 1.0625rem; line-height: 1.45; opacity: 0; transition: opacity 300ms; }
-  .door-open .door-copy { opacity: 1; transition-delay: 200ms; }
-
   .faq { border-top: 2px solid var(--color-ink); }
   .faq:last-child { border-bottom: 2px solid var(--color-ink); }
   .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.25rem; font-size: 1.25rem; font-weight: 700; line-height: 1.3; cursor: pointer; list-style: none; }
@@ -176,43 +125,6 @@
   .field::placeholder { color: rgb(33 11 53 / 0.62); }
   .field:focus-visible { outline: none; border-color: var(--color-orange); border-radius: 1rem; }
 
-  .peekers { position: absolute; left: 4%; right: 4%; bottom: calc(100% - 2.6rem); display: flex; align-items: flex-end; justify-content: space-between; }
-  .peekers img { height: auto; width: 17%; }
-  .peekers .peeker-chanterelle, .peekers .peeker-puffball { width: 23%; }
-}
-
-@media (min-width: 48rem) {
-  .skill-name { font-size: 1.0625rem; }
-  .cycle li { grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; padding-block: 1.5rem; }
-  .cycle-host img { height: 24rem; }
-  .cycle-right .cycle-host { order: 2; }
-  .cycle-copy { padding: 2.5rem; }
-}
-
-@media (min-width: 64rem) {
-  .patch { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; }
-  .skill-plot { height: 24rem; }
-  .shroom-after .shroom-value { font-size: 1.6rem; }
-  .doors { flex-direction: row; height: 35rem; }
-  .door, .door-open { height: 100%; flex: 1 1 0; min-width: 0; border-radius: 12rem 12rem 1.6rem 1.6rem; }
-  .door-open { flex-grow: 3.6; }
-  .door h3 button { font-size: 1.15rem; padding: 1.4rem 1rem; }
-  .door-open h3 button { font-size: 1.9rem; padding: 1.6rem 1.6rem 0.8rem; }
-  .door-open h3 { bottom: 11.4rem; }
-  .door-copy { height: 11.8rem; }
-}
-
-@media (min-width: 64rem) and (max-width: 79.99rem) {
-  .door-open { flex-grow: 2.7; }
-  .door h3 button { font-size: 0.95rem; padding-inline: 0.7rem; }
-  .door-open h3 button { font-size: 1.6rem; padding-inline: 1.6rem; }
-  .door-open h3 { bottom: 12.4rem; }
-  .door-copy { height: 12.8rem; }
-}
-
-@media (min-width: 88rem) {
-  .door-open h3 { bottom: 8.6rem; }
-  .door-copy { width: 34rem; height: 8.8rem; }
 }
 
 @media (max-width: 47.99rem), (max-width: 64rem) and (orientation: portrait) {
@@ -223,9 +135,6 @@
   .beat-copy::before { inset: -5rem calc(-1 * max(5vw, 1.25rem)) -1.5rem; background: linear-gradient(to top, rgb(3 16 28 / 0.94) 55%, transparent); }
   .reply { padding: 0.8rem 1.1rem; font-size: 1rem; }
   #beat-0 .beat-copy { width: 100%; }
-  .worlds-intro { max-width: 34rem; align-self: flex-start; padding-top: 6rem; }
-  .portal { --x: 55% !important; --y: 66% !important; }
-  .portal img { translate: 0 calc((var(--zoom, 1.5) - 1) * 56%); }
 }
 
 @media (prefers-reduced-motion: reduce) {

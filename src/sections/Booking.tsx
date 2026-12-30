@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { COUNCIL, GROVE_NIGHT } from '../data/images';
+import { Actor } from '../cosmos/Actor';
+import { SUMMIT } from '../data/images';
 import { Mark } from './Header';
 
 export interface BookingIntent {
@@ -10,11 +11,11 @@ export interface BookingIntent {
 const EMPTY = { name: '', role: '', company: '', email: '', group: 'First-time managers', message: '' };
 const GROUPS = ['First-time managers', 'Mid-level leaders', 'Senior leadership team', 'High-potential pipeline', 'Mixed cohort'];
 
-const PEEKERS = ['puffball', 'morel', 'elder', 'inkcap', 'chanterelle'];
-
 export const Booking: React.FC<{ intent: BookingIntent | null }> = ({ intent }) => {
   const [form, setForm] = useState(EMPTY);
   const [suggested, setSuggested] = useState('');
+  /** Reaching for the button makes the view pull back, as if climbing. */
+  const [rising, setRising] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [receipt, setReceipt] = useState<{ referenceId: string; message: string } | null>(null);
@@ -73,22 +74,27 @@ export const Booking: React.FC<{ intent: BookingIntent | null }> = ({ intent }) 
   );
 
   return (
-    <section id="summit" className="relative overflow-hidden bg-night text-white">
-      <img src={GROVE_NIGHT} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-60" />
-      <div className="absolute inset-0 bg-gradient-to-t from-night via-night/50 to-night/70" />
+    <section id="summit" className={`summit ${rising ? 'summit-rising' : ''}`}>
+      <img src={SUMMIT} alt="" loading="lazy" className="summit-view" />
+      <div className="summit-shade" />
       <div className="wrap relative grid gap-10 pt-24 pb-16 lg:grid-cols-[1fr_minmax(0,35rem)] lg:gap-16 lg:py-36">
         <div>
-          <h2 className="title !text-[clamp(2.6rem,5.6vw,5.6rem)]">The summit is waiting</h2>
+          <Mark className="summit-mark" />
+          <h2 className="title !text-[clamp(2.6rem,5.6vw,5.6rem)]">Ready to ascend?</h2>
+          <p className="under">The summit is waiting.</p>
           <p className="mt-5 max-w-[28rem] text-lg leading-relaxed lg:text-xl">
             Tell us about your leadership group. We’ll show you how AAROHAN would run for your
             context and your competencies.
           </p>
+          <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-lg">
+            <a href="mailto:consult@multiplierskraft.com" className="link">Contact us</a>
+            <span className="text-white/85">consult@multiplierskraft.com</span>
+          </p>
         </div>
 
         <div className="relative mt-24 lg:mt-16">
-        <div className="peekers" aria-hidden="true">
-          {PEEKERS.map((id) => <img key={id} src={COUNCIL(id)} alt="" loading="lazy" className={`peeker-${id}`} />)}
-        </div>
+        <Actor id="ufo" active={rising} className="summit-ufo" />
+        <Actor id="fairy" active={rising} className="summit-fairy" />
         <div className="relative rounded-[2rem] bg-white p-6 text-ink sm:p-9">
           {receipt ? (
             <div role="status">
@@ -100,7 +106,7 @@ export const Booking: React.FC<{ intent: BookingIntent | null }> = ({ intent }) 
             </div>
           ) : (
             <form onSubmit={submit} noValidate className="grid gap-4 sm:grid-cols-2">
-              <h3 className="title !text-[1.7rem] sm:col-span-2">Book a demo</h3>
+              <h3 className="title !text-[1.7rem] sm:col-span-2">Tell us about your group</h3>
               {field('name', 'Name', { required: true, autoComplete: 'name' })}
               {field('role', 'Role (optional)', { autoComplete: 'organization-title', placeholder: 'CHRO, VP L&D' })}
               {field('company', 'Company', { required: true, autoComplete: 'organization' })}
@@ -116,8 +122,8 @@ export const Booking: React.FC<{ intent: BookingIntent | null }> = ({ intent }) 
                 <textarea id="book-message" name="message" rows={3} value={form.message} onChange={change} className="field resize-y" />
               </label>
               {error && <p role="alert" className="rounded-xl bg-[#ffe1d6] px-4 py-3 text-[15px] sm:col-span-2">{error}</p>}
-              <button type="submit" disabled={sending} className="cap cap-gold sm:col-span-2">
-                {sending ? 'Sending…' : 'Request a demo'}
+              <button type="submit" disabled={sending} className="cap cap-gold cap-pulse sm:col-span-2" onPointerEnter={() => setRising(true)} onPointerLeave={() => setRising(false)} onFocus={() => setRising(true)} onBlur={() => setRising(false)}>
+                {sending ? 'Sending…' : 'Book a demo'}
               </button>
               <p className="text-[15px] text-ink/70 sm:col-span-2">A MultipliersKraft consultant will be in touch.</p>
             </form>

@@ -2,10 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 const LINKS = [
-  { label: 'The story', href: '#hero' },
-  { label: 'Games', href: '#worlds' },
-  { label: 'Results', href: '#outcomes' },
-  { label: 'How it works', href: '#debrief-flow' },
+  { label: 'Why', href: '#why' },
+  { label: 'Who it’s for', href: '#audience' },
+  { label: 'Worlds', href: '#worlds' },
+  { label: 'Dashboards', href: '#dashboards' },
+  { label: 'Skills', href: '#skills' },
   { label: 'Questions', href: '#faq' },
 ];
 
@@ -17,20 +18,14 @@ export const Mark: React.FC<{ className?: string }> = ({ className }) => (
   </svg>
 );
 
-export const Header: React.FC = () => {
+/** `home` is where the sections live, when the header is on another page. */
+export const Header: React.FC<{ home?: string }> = ({ home = '' }) => {
   const [open, setOpen] = useState(false);
-  /** Clear over the story, solid once the page proper begins. */
+  /** Clear at the very top, solid once text can slide underneath. */
   const [solid, setSolid] = useState(false);
-  /** Dark lettering once the sun is up in the last scene. */
-  const [dawn, setDawn] = useState(false);
 
   useEffect(() => {
-    const read = () => {
-      const story = document.getElementById('hero');
-      setSolid(!story || story.getBoundingClientRect().bottom < 64);
-      const last = document.getElementById('beat-11');
-      setDawn(!!last && last.getBoundingClientRect().top < window.innerHeight * 0.3);
-    };
+    const read = () => setSolid(window.scrollY > 24);
     read();
     window.addEventListener('scroll', read, { passive: true });
     return () => window.removeEventListener('scroll', read);
@@ -44,22 +39,22 @@ export const Header: React.FC = () => {
   }, [open]);
 
   return (
-    <header className={`site-header ${solid || open ? 'site-header-solid' : dawn ? 'site-header-dawn' : ''}`}>
+    <header className={`site-header ${solid || open ? 'site-header-solid' : ''}`}>
       <div className="wrap flex h-16 items-center justify-between gap-6">
-        <a href="#hero" className="flex items-center gap-2.5 whitespace-nowrap">
-          <Mark className="mark h-8 w-8 text-orange" />
+        <a href={home || '#hero'} className="flex items-center gap-2.5 whitespace-nowrap">
+          <Mark className="mark h-8 w-8 text-amber" />
           <span className="title !text-xl">AAROHAN</span>
           <span className="hidden text-sm opacity-80 sm:inline">by MultipliersKraft</span>
         </a>
 
         <nav aria-label="Primary" className="hidden items-center gap-7 text-[15px] font-medium lg:flex">
           {LINKS.map((link) => (
-            <a key={link.href} href={link.href} className="nav-link whitespace-nowrap">{link.label}</a>
+            <a key={link.href} href={home + link.href} className="nav-link whitespace-nowrap">{link.label}</a>
           ))}
         </nav>
 
         <div className="flex items-center gap-4">
-          <a href="#summit" className="cap cap-gold cap-small max-sm:hidden">Book a demo</a>
+          <a href={`${home}#summit`} className="cap cap-gold cap-small max-sm:hidden">Book a demo</a>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -76,11 +71,11 @@ export const Header: React.FC = () => {
       {open && (
         <nav id="mobile-menu" aria-label="Mobile" className="wrap flex flex-col pb-8 lg:hidden">
           {LINKS.map((link) => (
-            <a key={link.href} href={link.href} onClick={() => setOpen(false)} className="title border-t border-ink/15 py-3.5 !text-2xl">
+            <a key={link.href} href={home + link.href} onClick={() => setOpen(false)} className="title border-t border-white/20 py-3.5 !text-2xl">
               {link.label}
             </a>
           ))}
-          <a href="#summit" onClick={() => setOpen(false)} className="cap cap-gold mt-4">Book a demo</a>
+          <a href={`${home}#summit`} onClick={() => setOpen(false)} className="cap cap-gold mt-4">Book a demo</a>
         </nav>
       )}
     </header>

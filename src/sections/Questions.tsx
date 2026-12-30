@@ -4,7 +4,7 @@ import { FAQ_ITEMS } from '../data/aarohanData';
 import { COUNCIL } from '../data/images';
 
 export const Questions: React.FC = () => (
-  <section id="faq" className="overflow-hidden bg-gold pt-24 lg:pt-32">
+  <section id="faq" className="section">
     <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
       <div className="flex flex-col">
         <h2 className="title">Questions leaders ask us</h2>
@@ -16,7 +16,7 @@ export const Questions: React.FC = () => (
           <img src={COUNCIL('inkcap')} alt="Inkcap" loading="lazy" className="-mb-6 block w-full" />
         </div>
       </div>
-      <div className="pb-20 lg:pb-32">
+      <div className="">
         {FAQ_ITEMS.map((item, i) => (
           <details key={item.question} open={i === 0} className="faq">
             <summary><span>{item.question.replace("Isn't", 'Isn’t')}</span><Plus className="h-6 w-6 shrink-0" aria-hidden="true" /></summary>

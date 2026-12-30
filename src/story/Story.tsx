@@ -179,7 +179,7 @@ export const Story: React.FC<StoryProps> = ({ picks, onPick, onBring }) => {
             <button type="button" onClick={() => scrollToBeat(1)} className="cap cap-gold">
               Enter the grove <ArrowDown className="h-5 w-5" aria-hidden="true" />
             </button>
-            <a href="#summit" className="cap cap-clear">Book a demo</a>
+            <a href="/#summit" className="cap cap-clear">Book a demo</a>
           </div>
         </Beat>
 
